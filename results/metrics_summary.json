@@ -1,0 +1,73 @@
+{
+  "experiment": "YOLO26s WLI-only cross-modal generalization",
+  "date": "2026-06-07",
+  "model": "yolo26s",
+  "training_modality": "WLI",
+  "epochs": 100,
+  "best_epoch": 96,
+  "hardware": "Kaggle T4",
+  "results": [
+    {
+      "modality": "WLI",
+      "split": "val",
+      "images": 538,
+      "P": 0.9394,
+      "R": 0.8943,
+      "F1": 0.9163,
+      "mIoU": 0.8445,
+      "mAP50": 0.9023,
+      "mAP50_95": 0.7506
+    },
+    {
+      "modality": "LCI",
+      "split": "test",
+      "images": 60,
+      "P": 1.0000,
+      "R": 0.8939,
+      "F1": 0.9440,
+      "mIoU": 0.8398,
+      "mAP50": 0.9147,
+      "mAP50_95": 0.7767
+    },
+    {
+      "modality": "FICE",
+      "split": "test",
+      "images": 70,
+      "P": 0.9861,
+      "R": 0.7717,
+      "F1": 0.8659,
+      "mIoU": 0.7244,
+      "mAP50": 0.7746,
+      "mAP50_95": 0.6848
+    },
+    {
+      "modality": "NBI",
+      "split": "test",
+      "images": 146,
+      "P": 0.8247,
+      "R": 0.6981,
+      "F1": 0.7561,
+      "mIoU": 0.6390,
+      "mAP50": 0.6731,
+      "mAP50_95": 0.5001
+    },
+    {
+      "modality": "BLI",
+      "split": "test",
+      "images": 70,
+      "P": 0.9213,
+      "R": 0.6392,
+      "F1": 0.7547,
+      "mIoU": 0.6071,
+      "mAP50": 0.6469,
+      "mAP50_95": 0.5216
+    }
+  ],
+  "error_analysis_wli_val": {
+    "total_images": 538,
+    "complete_miss": 7,
+    "complete_miss_pct": 1.3,
+    "low_confidence_predictions": 27,
+    "imprecise_boxes": 36
+  }
+}
