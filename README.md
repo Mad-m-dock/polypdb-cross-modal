@@ -3,6 +3,8 @@
 
 Trained on White Light Imaging only (90% of dataset). Evaluated on 4 imaging modalities the model never saw during training.
 
+> **Best epoch mAP@50 = 95.12%** (epoch 96 of 100) — trained on WLI only, zero-shot evaluated on LCI / FICE / NBI / BLI
+
 ## Results
 
 | Modality | Images | P | R | F1 | mIoU | mAP@50 | mAP@50-95 |
@@ -55,6 +57,16 @@ Hardware  : Kaggle T4 GPU (~2 hrs)
 | Low confidence predictions (<0.5) | 27 |
 | Imprecise boxes (IoU 0.5–0.75) | 36 |
 
+## Why the Cross-Modal Gap Looks the Way It Does
+
+**LCI generalizes best (91.5%)** — Linked Color Imaging enhances mucosal contrast while preserving white-light color balance. Its color statistics overlap substantially with WLI, making it the easiest transfer.
+
+**FICE sits in the middle (77.5%)** — Flexible Spectral Imaging Color Enhancement uses post-processing to simulate narrow-band contrast. Partial WLI overlap explains the middle-ground performance.
+
+**NBI and BLI drop significantly (67.3% / 64.7%)** — Narrow-band imaging highlights vascular patterns using blue (415nm) and green (540nm) light. This produces fundamentally different color statistics vs WLI. The gap is expected and clinically meaningful: these modalities require either multi-modal training or domain adaptation to close.
+
+The gradient (LCI > FICE > NBI ≈ BLI) matches the spectral distance from WLI — suggesting the gap is driven by color distribution shift, not structural/anatomical differences.
+
 ## Repo Structure
 
 ```
@@ -86,3 +98,8 @@ PolypDB — Jha et al. 2024
 - Paper: https://arxiv.org/abs/2409.00045
 - 3,904 colonoscopy images · 5 modalities · 3 hospitals (Norway, Sweden, Vietnam)
 - Equipment: Olympus Evis Exera III (Norway/Sweden), Fujinon (Vietnam)
+
+## Related Projects
+
+- [รู้รอบกรุง](https://github.com/Stark-m-murdock/ruurobnkrung) — Thai civic RAG assistant for Bangkok municipal services (LINE OA)
+- [Jenna OS](https://github.com/Stark-m-murdock/jenna-os-skeleton) — Autonomous multi-agent AI system with overnight execution
